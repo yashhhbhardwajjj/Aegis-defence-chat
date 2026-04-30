@@ -1,0 +1,164 @@
+:root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Light theme variables */
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8ecf0;
+  --bg-hover: #f0f2f5;
+  --text-primary: rgba(28, 28, 28, 0.87);
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border-color: #e1e5e9;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.2);
+  --accent-primary: #3498db;
+  --accent-secondary: #2980b9;
+  --scrollbar-track: #f1f3f4;
+  --scrollbar-thumb: #c1c8cd;
+  --scrollbar-thumb-hover: #a8b2ba;
+  /* Auth-specific background gradients */
+  --auth-bg-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  --auth-header-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+
+  color-scheme: light;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Dark theme variables */
+[data-theme="dark"] {
+  --bg-primary: #2a282f; /* Darker version of #37353E */
+  --bg-secondary: #35353f; /* Darker version of #44444E */
+  --bg-tertiary: #3d3b42; /* Darker tertiary background */
+  --bg-hover: #323039; /* Darker hover state */
+  --text-primary: rgba(255, 255, 255, 0.9); /* Slightly brighter white text */
+  --text-secondary: rgba(255, 255, 255, 0.75); /* Secondary text */
+  --text-muted: rgba(255, 255, 255, 0.55); /* Muted text */
+  --border-color: #434149; /* Darker border color */
+  --shadow: rgba(0, 0, 0, 0.5); /* Stronger shadows for darker theme */
+  --shadow-hover: rgba(0, 0, 0, 0.7); /* Stronger hover shadows */
+  --accent-primary: #4a9eff; /* Keeping blue accent for consistency */
+  --accent-secondary: #3a8bdb; /* Secondary accent */
+  --scrollbar-track: #2a282f; /* Same as primary background */
+  --scrollbar-thumb: #48464d; /* Darker thumb color */
+  --scrollbar-thumb-hover: #545259; /* Darker hover state for scrollbar */
+  /* Auth-specific dark theme backgrounds - only change main background, not header */
+  --auth-bg-gradient: linear-gradient(135deg, #1a1821 0%, #242230 100%);
+  /* Keep header gradient consistent - don't override --auth-header-gradient */
+
+  color-scheme: dark;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+}
+
+body {
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  font-weight: 500;
+  color: var(--accent-primary);
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: var(--accent-secondary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.3s ease, color 0.3s ease;
+}
+button:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-hover);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Loading spinner utility */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--bg-tertiary);
+  border-top: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
